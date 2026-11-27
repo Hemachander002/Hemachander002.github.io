@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hemachander S S Portfolio</title>
+<meta name="description" content="Portfolio of Hemachander S S: computer vision, machine learning and GenAI projects.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: single column, hero with a detection-frame motif, projects as two-column rows (meta | detail) that stack on phones */
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --fg:#14181f; --muted:#555d6b; --line:#dde1e8;
+  --accent:#2f4bd8; --accent-soft:#e6eafc; --accent-fg:#ffffff;
+  --display:"Space Grotesk","Segoe UI",system-ui,sans-serif;
+  --body:"Inter","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1218; --surface:#171b23; --fg:#e8ebf1; --muted:#9aa3b2; --line:#272d38;
+    --accent:#8fa2ff; --accent-soft:#1d2440; --accent-fg:#0f1218; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1218; --surface:#171b23; --fg:#e8ebf1; --muted:#9aa3b2; --line:#272d38;
+  --accent:#8fa2ff; --accent-soft:#1d2440; --accent-fg:#0f1218; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--fg); font-family:var(--body); font-size:16px; line-height:1.6;
+  padding-block:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.wrap{max-width:1040px;margin:0 auto}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+.label{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+nav{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-between;align-items:center;padding-block:1.25rem}
+nav .mark{font-family:var(--display);font-weight:600}
+nav ul{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;list-style:none;margin:0;padding:0}
+nav a{color:var(--muted);text-decoration:none;font-size:.9rem}
+nav a:hover{color:var(--fg)}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:2.5rem;align-items:center;padding-block:3rem 4rem}
+.hero h1{font-size:clamp(2.4rem,6vw,4rem);font-weight:700;letter-spacing:-.02em}
+.hero .role{margin:1rem 0 0;font-size:1.15rem;color:var(--muted);max-width:34rem}
+.hero .summary{margin:1.25rem 0 0;max-width:34rem}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem}
+.btn{display:inline-block;padding:.65rem 1.1rem;border-radius:6px;font-weight:500;font-size:.95rem;text-decoration:none;border:1px solid var(--line);color:var(--fg);background:var(--surface)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.btn:hover{border-color:var(--accent)}
+
+.frame{position:relative;aspect-ratio:4/3;max-width:100%;background:var(--surface);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.frame::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:10% 12.5%;opacity:.7}
+.box{position:absolute;border:2px solid var(--accent);background:var(--accent-soft)}
+.box span{position:absolute;left:-2px;top:-1.5rem;background:var(--accent);color:var(--accent-fg);font-family:var(--mono);font-size:.7rem;padding:.1rem .45rem;white-space:nowrap}
+.b1{left:8%;top:22%;width:42%;height:50%}
+.b2{left:56%;top:44%;width:34%;height:34%}
+.lane{position:absolute;left:0;right:0;bottom:0;height:26%;border-top:1px dashed var(--muted);opacity:.6}
+
+section{padding-block:3.5rem;border-top:1px solid var(--line)}
+section>h2{font-size:clamp(1.6rem,3.5vw,2.1rem);margin-bottom:2rem}
+
+.project{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:1.5rem 3rem;padding-block:2rem;border-top:1px solid var(--line)}
+.project:first-of-type{border-top:0;padding-top:0}
+.project h3{font-size:1.35rem}
+.stack{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0 0;padding:0;list-style:none}
+.stack li{font-family:var(--mono);font-size:.75rem;padding:.15rem .5rem;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--muted)}
+.links{display:flex;gap:1rem;margin-top:1.25rem;font-weight:500;font-size:.95rem}
+.project ul.points{margin:0;padding-left:1.1rem;display:grid;gap:.7rem}
+.block{margin-top:1.5rem}
+.block:first-of-type{margin-top:0}
+.block h4{margin:0 0 .4rem;font-weight:500}
+.block p{margin:0 0 .75rem;max-width:62ch}
+.steps{margin:0;padding-left:1.25rem;display:grid;gap:.6rem;max-width:62ch}
+.block .points{margin:.5rem 0 .75rem;max-width:62ch}
+.shots{display:grid;gap:.75rem;margin-top:1.5rem}
+.shots.pair{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.shots figure{margin:0;min-width:0}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px;background:var(--surface)}
+.shots figcaption{font-size:.82rem;color:var(--muted);margin-top:.35rem}
+.metrics{display:flex;flex-wrap:wrap;gap:.75rem;margin:0 0 1.25rem;padding:0;list-style:none}
+.metrics li{background:var(--accent-soft);border-radius:4px;padding:.5rem .8rem}
+.metrics b{display:block;font-family:var(--display);font-size:1.3rem;font-variant-numeric:tabular-nums}
+.metrics span{font-size:.8rem;color:var(--muted)}
+
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1.5rem 2rem}
+.skills h3{font-size:1rem;margin-bottom:.6rem}
+.skills .stack{margin:0}
+
+.edu{display:grid;gap:1.25rem}
+.edu div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 1.5rem}
+.edu p{margin:0}
+.edu .what{font-weight:600}
+.edu .meta{color:var(--muted);font-size:.92rem}
+
+.contact p{margin:0 0 .5rem;max-width:36rem}
+.contact dl{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.5rem;margin:1.5rem 0 0}
+.contact dt{color:var(--muted)}
+.contact dd{margin:0;overflow-wrap:anywhere;user-select:all}
+footer{padding-block:2rem;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:minmax(0,1fr);padding-block:2rem 3rem}
+  .project{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <nav aria-label="Primary">
+    <span class="mark">Hemachander S S</span>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <p class="label">Computer vision · ML · GenAI</p>
+      <h1>Hemachander S S</h1>
+      <p class="role">I build deep learning models and ship them as monitored, deployed systems.</p>
+      <p class="summary">Computer Science graduate focused on computer vision, machine learning and generative AI. Proficient in deep learning, model optimization, and deploying data-driven applications with modern ML and MLOps tools.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">See projects</a>
+        <a class="btn" href="https://github.com/Hemachander002">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/hemachander002/">LinkedIn</a>
+      </div>
+    </div>
+    <div class="frame" role="img" aria-label="Illustration of object detection boxes over a road scene">
+      <div class="lane"></div>
+      <div class="box b1"><span>vehicle</span></div>
+      <div class="box b2"><span>pedestrian</span></div>
+    </div>
+  </header>
+
+  <section id="projects">
+    <h2>Projects</h2>
+
+    <article class="project">
+      <div>
+        <h3>Real-Time Fraud Detection &amp; MLOps Platform</h3>
+        <ul class="stack"><li>Python</li><li>XGBoost</li><li>Kafka</li><li>PostgreSQL</li><li>AWS</li><li>MLflow</li><li>Grafana</li></ul>
+        <div class="links"><a href="https://github.com/Hemachander002/Real-Time-FraudDetectionSystem">GitHub</a><a href="https://www.youtube.com/watch?v=MNTsicFm2Cs">Demo</a></div>
+      </div>
+      <div>
+        <ul class="metrics">
+          <li><b>85.4%</b><span>fraud recall</span></li>
+          <li><b>58%</b><span>F1-score</span></li>
+          <li><b>25/s</b><span>transactions</span></li>
+        </ul>
+        <div class="block"><h4 class="label">Problem</h4>
+          <p>Build a fraud detection system for bank transactions that behaves like a real one: it scores a live stream of transactions and retrains the model when its accuracy drops.</p></div>
+        <div class="block"><h4 class="label">Approach</h4>
+          <ol class="steps">
+            <li>Built the training pipeline, then a transaction simulator that streams 25 transactions per second from my CSV data to mimic real traffic.</li>
+            <li>Stored transactions in PostgreSQL on AWS RDS and used Kafka to move them to a consumer, which sends each one to the model for inference and flags potential fraud.</li>
+            <li>Tuned the classification threshold to favor fraud recall, since a missed fraud costs more than a false alarm.</li>
+            <li>In production, true outcomes arrive later. To mimic that, I built an outcome simulator that writes ground-truth labels to an outcome table in the database.</li>
+            <li>Grafana dashboards compare predictions with ground truth to calculate live model metrics, alongside Prometheus metrics for latency and service health.</li>
+            <li>Every midnight, transactions with their labels are exported to S3 for future training. A champion-challenger workflow compares candidate models against the production model.</li>
+          </ol></div>
+        <div class="shots"><figure><img src="img/fraud-dashboard.jpg" alt="Grafana dashboard for the fraud detection system showing transaction counts, inference latency, model metrics and service status" loading="lazy"><figcaption>Grafana dashboard: live transaction count, potential threats, inference latency, model metrics and service status.</figcaption></figure></div>
+        <div class="block"><h4 class="label">What I would improve</h4>
+          <p>I only had an AWS free-tier account. EC2 was slow and kept crashing, and SageMaker, Amazon Managed Grafana and Amazon Managed Prometheus were not available, so I ran the system locally. Next, I would pay for the AWS services and deploy the whole system in the cloud.</p></div>
+      </div>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3>ADAS in GTA III: AI Driving Assistance System</h3>
+        <ul class="stack"><li>Python</li><li>YOLO</li><li>DeepLabV3+</li><li>OpenCV</li><li>CVAT</li><li>PyTorch</li></ul>
+        <div class="links"><a href="https://github.com/Hemachander002/AI-Driving-Assistant-in-GTA-III-using-Computer-Vision">GitHub</a><a href="https://lnkd.in/p/g7urbx7J">Demo</a></div>
+      </div>
+      <div>
+        <ul class="metrics">
+          <li><b>400+</b><span>annotated screenshots</span></li>
+          <li><b>2</b><span>models: detection and segmentation</span></li>
+        </ul>
+        <div class="block"><h4 class="label">Problem</h4>
+          <p>Build an Advanced Driver Assistance System prototype that simulates real-world ADAS functions in GTA III, using deep learning and computer vision.</p></div>
+        <div class="block"><h4 class="label">Approach</h4>
+          <p>I collected 400+ screenshots from the game and annotated them carefully in CVAT to train a YOLO object detection model and a DeepLabV3+ semantic segmentation model. A script captures full-screen frames and sends each one to both models. The model outputs are combined with a pixel-coordinate distance estimate to detect three events: the player leaving the lane, not keeping a safe following distance, and a pedestrian crossing close in front. Each event triggers its own alert sound, so the driver knows what to correct. The models worked well on game environments they had not seen during training.</p></div>
+        <div class="shots pair"><figure><img src="img/adas-1.jpg" alt="GTA III frame with lane overlay, labelled pedestrian and vehicle boxes and distance vectors" loading="lazy"><figcaption>Lane segmentation, detections and distance vectors.</figcaption></figure><figure><img src="img/adas-2.jpg" alt="GTA III frame with a red pedestrian-close alert and distance reading" loading="lazy"><figcaption>Pedestrian-close alert at a measured pixel distance.</figcaption></figure><figure><img src="img/adas-3.jpg" alt="GTA III frame with a pedestrian alert in the player lane at a traffic light" loading="lazy"><figcaption>Pedestrian in the player lane.</figcaption></figure><figure><img src="img/adas-4.jpg" alt="GTA III frame on a curved road with the lane segmented and pedestrians and a van detected" loading="lazy"><figcaption>Curved road with the lane segmented.</figcaption></figure></div>
+        <div class="block"><h4 class="label">What I would improve</h4>
+          <p>Add reinforcement learning (PPO) so the car can drive itself and follow traffic rules.</p></div>
+      </div>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3>Vision-Based Aimbot: AI Target Tracking Prototype</h3>
+        <ul class="stack"><li>Python</li><li>YOLO</li><li>OpenCV</li><li>PyTorch</li><li>CVAT</li><li>PyAutoGUI</li></ul>
+        <div class="links"><a href="https://github.com/Hemachander002/Vision-Based-AimBot">GitHub</a><a href="https://www.youtube.com/watch?v=Q902f4eImyA">Demo</a></div>
+      </div>
+      <div>
+        <ul class="metrics">
+          <li><b>400+</b><span>annotated images</span></li>
+          <li><b>100%</b><span>aim accuracy in test setup</span></li>
+        </ul>
+        <div class="block"><h4 class="label">Problem</h4>
+          <p>An experimental computer vision and target-tracking pipeline that explores the ideas behind autonomous optical tracking and sensor-guided targeting, such as real-time object detection and target locking.</p></div>
+        <div class="block"><h4 class="label">Approach</h4>
+          <p>Vision-guided tracking depends on low-latency perception paired with smooth control to follow moving targets across frames. I built a modular prototype around that, using a custom dataset of 400+ images that I annotated by hand.</p>
+          <ul class="points">
+            <li><b>Frame capture and preprocessing:</b> low-latency screen capture and image normalization.</li>
+            <li><b>Object detection:</b> real-time bounding-box inference to locate target classes.</li>
+            <li><b>Target selection and tracking:</b> filtering detections by confidence threshold, distance from the crosshair and priority rules, then smoothing movement across frames.</li>
+            <li><b>Predictive aiming control:</b> estimating the target's next position and moving the crosshair there.</li>
+          </ul>
+          <p>It reached 100% aim accuracy in the evaluated test setup and a benchmark score above the 60K average gamer score.</p></div>
+        <div class="block"><h4 class="label">What I would improve</h4>
+          <p>Build a tracker that follows the target more precisely.</p></div>
+      </div>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3>MailFlow AI: Multi-Agent Email Automation System</h3>
+        <ul class="stack"><li>Python</li><li>LangGraph</li><li>Gemini API</li><li>Qwen 2.5 3B</li><li>Ollama</li><li>PostgreSQL</li><li>Gmail API</li></ul>
+        <div class="links"><a href="https://github.com/Hemachander002/MailFlow-AI-Multi-Agent-Email-Automation-System">GitHub</a></div>
+      </div>
+      <div>
+        <div class="block"><h4 class="label">Problem</h4>
+          <p>Imagine owning an electronics company whose inbox is mostly job applications and invoices. A data-entry employee handles them by hand, but many applications are irrelevant, and that employee is asking for a higher salary. MailFlow AI solves both problems with a multi-agent workflow.</p></div>
+        <div class="block"><h4 class="label">Approach</h4>
+          <ol class="steps">
+            <li><b>Invoice model.</b> I built training, validation and test sets of invoices, each with its OCR text and an info JSON. I fine-tuned Qwen 2.5 3B Instruct with supervised fine-tuning, so it extracts the fields from OCR text.</li>
+            <li><b>Invoice pipeline.</b> Tesseract OCR reads scanned invoices, the model running in Ollama returns the details as JSON, and the pipeline inserts them into a database table.</li>
+            <li><b>Resume agent.</b> It uses OCR or PDF parsing depending on the file, then sends the text to the Gemini API to get the resume details as JSON. I embedded the skills each job needs with a local model and stored them with the job ID. The agent embeds each candidate's skills and projects, computes cosine similarity against the job, and saves a score in an HR table to make the HR team's work easier.</li>
+            <li><b>Email pipeline.</b> It reads the inbox through Google APIs, and a classifier agent labels each email as scam, job application, invoice or other, then routes it to the right agent.</li>
+            <li><b>No repeat work.</b> Message IDs and document hashes are stored in a table, so agents skip anything already processed.</li>
+            <li>LangGraph connects all the agents, with Prometheus, Grafana and Tempo tracing to monitor performance and system health.</li>
+          </ol></div>
+        <div class="shots"><figure><img src="img/mailflow-dashboard.jpg" alt="Grafana dashboard for MailFlow AI showing emails processed, resumes processed, new invoices, Gemini API latency, agent executions and candidate scores" loading="lazy"><figcaption>Grafana dashboard: emails, resumes and invoices processed, Gemini API latency, agent executions and candidate scores. Candidate emails are hidden.</figcaption></figure></div>
+        <div class="block"><h4 class="label">What I would improve</h4>
+          <p>Add another agent that sends rejection emails to candidates who were not selected and selection emails to those who were.</p></div>
+      </div>
+    </article>
+  </section>
+
+  <section id="skills">
+    <h2>Technical skills</h2>
+    <div class="skills">
+      <div><h3>Programming languages</h3><ul class="stack"><li>Python</li><li>SQL</li></ul></div>
+      <div><h3>Machine learning &amp; deep learning</h3><ul class="stack"><li>Scikit-learn</li><li>XGBoost</li><li>PyTorch</li><li>YOLO</li><li>DeepLabV3+</li><li>cv2</li></ul></div>
+      <div><h3>Generative AI</h3><ul class="stack"><li>RAG</li><li>LangGraph</li><li>Multi-agent systems</li><li>Gemini API</li><li>Ollama</li><li>Sentence Transformers</li><li>pgvector</li></ul></div>
+      <div><h3>MLOps &amp; monitoring</h3><ul class="stack"><li>MLflow</li><li>DVC</li><li>Apache Kafka</li><li>Prometheus</li><li>Grafana</li><li>Docker</li></ul></div>
+      <div><h3>Databases &amp; cloud</h3><ul class="stack"><li>PostgreSQL</li><li>AWS S3</li><li>AWS RDS</li><li>SageMaker</li></ul></div>
+      <div><h3>Tools &amp; libraries</h3><ul class="stack"><li>NumPy</li><li>Pandas</li><li>Matplotlib</li><li>Seaborn</li><li>CVAT</li><li>Git</li><li>GitHub</li><li>Tesseract OCR</li><li>Google APIs</li></ul></div>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <div class="edu">
+      <div>
+        <p><span class="what">Bachelor of Science in Computer Science</span><br><span class="meta">Ramakrishna Mission Vivekananda College, Chennai</span></p>
+        <p class="meta">August 2022 – May 2025</p>
+      </div>
+      <div>
+        <p><span class="what">B.Tech in Artificial Intelligence and Data Science (discontinued)</span><br><span class="meta">Sriram Engineering College, Thiruvallur</span></p>
+        <p class="meta">September 2021 – May 2022</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Contact</h2>
+    <p>Open to roles in computer vision, machine learning and applied GenAI.</p>
+    <dl>
+      <dt>Email</dt><dd>hemachander0777@gmail.com</dd>
+      <dt>Phone</dt><dd>+91 8098475627</dd>
+      <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/hemachander002/">linkedin.com/in/hemachander002</a></dd>
+      <dt>GitHub</dt><dd><a href="https://github.com/Hemachander002">github.com/Hemachander002</a></dd>
+    </dl>
+  </section>
+
+  <footer>© Hemachander S S</footer>
+</div>
+
+</body>
+</html>
