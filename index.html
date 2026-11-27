@@ -92,6 +92,11 @@ section>h2{font-size:clamp(1.6rem,3.5vw,2.1rem);margin-bottom:2rem}
 .skills h3{font-size:1rem;margin-bottom:.6rem}
 .skills .stack{margin:0}
 
+.certs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1rem}
+.certs li{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1.1rem 1.25rem;display:flex;flex-direction:column;gap:.35rem;min-width:0}
+.certs h3{font-size:1.05rem}
+.certs .by{color:var(--muted);font-size:.9rem}
+.certs a{margin-top:.5rem;font-weight:500;font-size:.95rem}
 .edu{display:grid;gap:1.25rem}
 .edu div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 1.5rem}
 .edu p{margin:0}
@@ -120,6 +125,7 @@ footer{padding-block:2rem;color:var(--muted);font-size:.85rem;border-top:1px sol
     <ul>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#skills">Skills</a></li>
+      <li><a href="#certifications">Certifications</a></li>
       <li><a href="#education">Education</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -259,6 +265,16 @@ footer{padding-block:2rem;color:var(--muted);font-size:.85rem;border-top:1px sol
       <div><h3>Databases &amp; cloud</h3><ul class="stack"><li>PostgreSQL</li><li>AWS S3</li><li>AWS RDS</li><li>SageMaker</li></ul></div>
       <div><h3>Tools &amp; libraries</h3><ul class="stack"><li>NumPy</li><li>Pandas</li><li>Matplotlib</li><li>Seaborn</li><li>CVAT</li><li>Git</li><li>GitHub</li><li>Tesseract OCR</li><li>Google APIs</li></ul></div>
     </div>
+  </section>
+
+  <section id="certifications">
+    <h2>Certifications</h2>
+    <ul class="certs">
+      <li><h3>Deep Learning Specialization</h3><span class="by">DeepLearning.AI</span><a href="https://www.deeplearning.ai/certificates/92069e80-f9c2-49ff-bd17-cdb2d3882d2f">View certificate</a></li>
+      <li><h3>Machine Learning Specialization</h3><span class="by">DeepLearning.AI</span><a href="https://www.deeplearning.ai/certificates/e7baf708-c5d2-475f-8b4d-aaa9635e1f22">View certificate</a></li>
+      <li><h3>Mathematics for Machine Learning and Data Science</h3><span class="by">DeepLearning.AI</span><a href="https://www.deeplearning.ai/certificates/b0ba56c2-44de-4956-960a-acd08d6824ba">View certificate</a></li>
+      <li><h3>Microsoft AI &amp; ML Engineering</h3><span class="by">Microsoft on Coursera</span><a href="https://coursera.org/share/ad36cbc722027df3a8be662b7043a7d4">View certificate</a></li>
+    </ul>
   </section>
 
   <section id="education">
